@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --crimson: #7a1118;
+  --crimson-bright: #8e161e;
+  --deep-wine: #5c0b10;
+  --pure-white: #ffffff;
+  --warm-cream: #fbf7f4;
+  --warm-sand: #f3ece6;
+  --charcoal-ink: #181414;
+  --secondary-ink: #4a4242;
+  --border-subtle: #e5d8d0;
+  --border-crimson: rgba(255, 255, 255, 0.18);
+}
+
+@theme inline {
+  --color-crimson: var(--crimson);
+  --color-crimson-bright: var(--crimson-bright);
+  --color-deep-wine: var(--deep-wine);
+  --color-warm-cream: var(--warm-cream);
+  --color-warm-sand: var(--warm-sand);
+  --color-charcoal: var(--charcoal-ink);
+  --color-ink-secondary: var(--secondary-ink);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--warm-cream);
+  color: var(--charcoal-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--crimson);
+  color: var(--pure-white);
+}
+
+/* Subtle editorial paper texture overlay */
+.editorial-crimson-surface {
+  background-color: var(--crimson);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(92, 11, 16, 0.85) 0%, transparent 55%),
+    linear-gradient(135deg, #8e161e 0%, #7a1118 52%, #5c0b10 100%);
+}
+
+.editorial-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(122, 17, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122, 17, 24, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #ats-cv-print-area,
+  #ats-cv-print-area * {
+    visibility: visible;
+  }
+
+  #ats-cv-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff;
+    color: #181414;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+  }
+}
